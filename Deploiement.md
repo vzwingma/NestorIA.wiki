@@ -57,7 +57,7 @@ Portail (NAS) → environnement du Pi (agent) → Stacks → Add stack → **Rep
 | Repository URL | `https://github.com/vzwingma/NestorIA` |
 | Repository reference | `refs/heads/deploy` |
 | Compose path | `deploy/pi/docker-compose.yml` |
-| GitOps updates | activé, *Polling* (5 min) ou *Webhook* |
+| GitOps updates | activé, *Polling* (5 min) ou *Webhook*. Pile déjà créée : *Stacks* → `nestor-ia` → *Edit stack settings* (ou *Redeploy from git repository*), puis *Save settings* |
 | Environment variables | `NESTOR_IA_DECONZ_CLE=<clé deCONZ du hub>` (obligatoire, étape 3) ; `NESTOR_IA_DECONZ_URL` et `NESTOR_IA_HUB_ID=hub-maison` (facultatifs) ; `NESTOR_IA_CHIFFREMENT_CLE` et `NESTOR_IA_TELEPHONES` pour la présence (étape 4) ; `NESTOR_IA_FREEBOX_URL` (facultatif, `https://mafreebox.freebox.fr`) ; `NESTOR_IA_POS_LONG_LAT` pour l'heure de la Soirée (`longitude,latitude` au dixième de degré, ex. `2.3,48.9`) ; `NESTOR_IA_TYDOM_HOTE` pour les volets et le chauffage (étape 8) ; `NESTOR_IA_DISTANT_URL` et `NESTOR_IA_DISTANT_CERTIFICAT` pour l'accès distant (étape 6) ; `NESTOR_IA_SAUVEGARDE_*` pour la sauvegarde (étape 7) |
 
 La pile ne monte aucun chemin du dépôt : Portainer Community suffit.
@@ -152,6 +152,16 @@ Demander un jeton dans Bruno (aucune requête `.bru` pour cela, c'est un réglag
 3. Collection → onglet *Auth* → *Get Access Token*, environnement `aws` sélectionné, puis se connecter dans la fenêtre de Bruno. La première fois : mot de passe temporaire reçu par courriel, nouveau mot de passe, puis application d'authentification.
 
 La page de connexion ouverte directement dans un navigateur affiche « An error was encountered with the requested page » : c'est normal, il lui manque les paramètres de l'application.
+
+### Application et site web hors de la maison (étape humaine, une fois)
+
+1. CloudFormation → `nestor-ia-distant` → *Outputs* → copier `AdresseWeb` : c'est l'adresse du site, à installer sur la tablette ou le PC depuis le menu de Chrome.
+2. GitHub → *Settings* → *Secrets and variables* → *Actions* → *Variables* : `NESTOR_IA_WEB_URL` = cette adresse.
+3. *Actions* → **Application** → *Run workflow* sur `main`, puis installer le nouvel APK.
+
+Vérifier, Wi-Fi coupé : ouvrir le site ou l'application, se connecter avec Google, commander une lumière.
+
+Quand `deploy/aws/amorce.yaml` change (nouveaux droits pour la CI) : mettre à jour la pile `Nestor-IA-deploy-stack` **avant** la fusion, et elle seule (jamais `nestor-ia-distant`, déployée par la CI).
 
 Couper l'accès : vider `NESTOR_IA_DISTANT_URL` dans Portainer, puis *Update the stack*.
 

@@ -116,7 +116,7 @@ Chaque commande, chaque scénario déclenché et chaque refus d'identité sont j
 
 ## À distance
 
-Seules les lumières se commandent de l'extérieur, par une API AWS qui sert la même route de commande. Ce qui change : [API distante](https://github.com/vzwingma/NestorIA/blob/main/docs/hub/api.md#api-distante-aws). Mise en place et connexion : [Déploiement](Deploiement#6-accès-distant-par-aws-étape-humaine-une-fois).
+Une API AWS relaie de l'extérieur les routes marquées `x-distante` dans le contrat OpenAPI ; les autres sont refusées (`hors_perimetre_distant`). Ce qui change : [API distante](https://github.com/vzwingma/NestorIA/blob/main/docs/hub/api.md#api-distante-aws). Mise en place et connexion : [Déploiement](Deploiement#6-accès-distant-par-aws-étape-humaine-une-fois).
 
 ## Tester avec Bruno
 
