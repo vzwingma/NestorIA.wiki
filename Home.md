@@ -26,6 +26,7 @@ NestorIA est l'application domotique familiale appelée à remplacer Domoticz : 
 | Supervision | Surveille les équipements, le Raspberry Pi et le NAS | [Supervision](Exploitation#supervision) |
 | Logs | Une phrase en français par événement, à lire dans Portainer | [Lire les logs du hub](Exploitation#lire-les-logs-du-hub) |
 | Sauvegarde | Envoie chaque jour une archive chiffrée sur le NAS | [Sauvegarde sur le NAS](Exploitation#sauvegarde-sur-le-nas) |
+| Vues techniques | Schéma des composants, carte Zigbee et configuration, sur le site et la tablette (à voir sur le Pi) | [Voir ce qui ne va pas](Exploitation#voir-ce-qui-ne-va-pas-onglet--état-) |
 | Accès distant | Suit et pilote la maison de l'extérieur, avec un compte Google (un seul compte rattaché pour l'instant) | [Accès distant](Deploiement#6-accès-distant-par-aws-étape-humaine-une-fois) |
 
 L'[application Android](Exploitation#application-android) et le site web pilotent le hub ; son [API](API-locale) reste utilisable, par exemple avec Bruno.

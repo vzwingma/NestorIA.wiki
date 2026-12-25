@@ -58,7 +58,7 @@ Portail (NAS) → environnement du Pi (agent) → Stacks → Add stack → **Rep
 | Repository reference | `refs/heads/deploy` |
 | Compose path | `deploy/pi/docker-compose.yml` |
 | GitOps updates | activé, *Polling* (5 min) ou *Webhook*. Pile déjà créée : *Stacks* → `nestor-ia` → *Edit stack settings* (ou *Redeploy from git repository*), puis *Save settings* |
-| Environment variables | `NESTOR_IA_DECONZ_CLE=<clé deCONZ du hub>` (obligatoire, étape 3) ; `NESTOR_IA_DECONZ_URL` et `NESTOR_IA_HUB_ID=hub-maison` (facultatifs) ; `NESTOR_IA_CHIFFREMENT_CLE` et `NESTOR_IA_TELEPHONES` pour la présence (étape 4) ; `NESTOR_IA_FREEBOX_URL` (facultatif, `https://mafreebox.freebox.fr`) ; `NESTOR_IA_POS_LONG_LAT` pour l'heure de la Soirée (`longitude,latitude` au dixième de degré, ex. `2.3,48.9`) ; `NESTOR_IA_TYDOM_HOTE` pour les volets et le chauffage (étape 8) ; `NESTOR_IA_DISTANT_URL` et `NESTOR_IA_DISTANT_CERTIFICAT` pour l'accès distant (étape 6) ; `NESTOR_IA_SAUVEGARDE_*` pour la sauvegarde (étape 7) |
+| Environment variables | `NESTOR_IA_DECONZ_CLE=<clé deCONZ du hub>` (obligatoire, étape 3) ; `NESTOR_IA_DECONZ_URL` et `NESTOR_IA_HUB_ID=hub-maison` (facultatifs) ; `NESTOR_IA_CHIFFREMENT_CLE` et `NESTOR_IA_TELEPHONES` pour la présence (étape 4) ; `NESTOR_IA_FREEBOX_URL` (facultatif, `https://mafreebox.freebox.fr`) ; `NESTOR_IA_POS_LONG_LAT` pour l'heure de la Soirée (`longitude,latitude` au dixième de degré, ex. `2.3,48.9`) ; `NESTOR_IA_TYDOM_HOTE` pour les volets et le chauffage (étape 8) ; `NESTOR_IA_DISTANT_URL` et `NESTOR_IA_DISTANT_CERTIFICAT` pour l'accès distant (étape 6) ; `NESTOR_IA_SAUVEGARDE_*` pour la sauvegarde (étape 7) ; `NESTOR_IA_DISTANT_TECHNIQUE` (facultatif, `oui` par défaut) pour les vues techniques à distance |
 
 La pile ne monte aucun chemin du dépôt : Portainer Community suffit.
 
@@ -164,6 +164,8 @@ Vérifier, Wi-Fi coupé : ouvrir le site ou l'application, se connecter avec Goo
 Quand `deploy/aws/amorce.yaml` change (nouveaux droits pour la CI) : mettre à jour la pile `Nestor-IA-deploy-stack` **avant** la fusion, et elle seule (jamais `nestor-ia-distant`, déployée par la CI).
 
 Couper l'accès : vider `NESTOR_IA_DISTANT_URL` dans Portainer, puis *Update the stack*.
+
+Fermer seulement les vues techniques à distance (carte Zigbee et configuration du hub) : ajouter `NESTOR_IA_DISTANT_TECHNIQUE=non`, puis *Update the stack*. Les rouvrir : remettre `oui` ou retirer la variable. À la maison, elles restent ouvertes.
 
 Carte SD ou clé perdue : désactiver le certificat dans IoT Core, puis refaire les étapes 3, 4 (variable), 5, 6 (certificat) et 7.
 
