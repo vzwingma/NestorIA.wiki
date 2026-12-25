@@ -8,7 +8,7 @@ NestorIA est l'application domotique familiale appelée à remplacer Domoticz : 
 
 ## Où en est le projet
 
-État au 23/12/2026. Le hub tourne sur le Raspberry Pi, à côté de Domoticz, qui reste en service pendant la transition.
+État au 25/12/2026. Le hub tourne sur le Raspberry Pi, à côté de Domoticz, qui reste en service pendant la transition.
 
 **En service**
 
@@ -21,6 +21,7 @@ NestorIA est l'application domotique familiale appelée à remplacer Domoticz : 
 | Présence et alertes | Déduit la présence du Wi-Fi des téléphones, surveille la Freebox | [Présence et alertes](Exploitation#présence-et-alertes) |
 | Phase de la journée, mode, Été | Calcule la phase en cours ; mode et Été se choisissent | [Phase, mode et Été](Exploitation#phase-mode-et-été) |
 | Éclairage automatique | 6 scénarios, repris de Domoticz | [Scénarios d'éclairage](Exploitation#scénarios-déclairage) |
+| Ouvertures oubliées | Alerte puis rappelle quand la porte, un balcon ou la fenêtre de la chambre reste ouvert (recette à faire sur le Pi) | [Ouvertures oubliées](Exploitation#ouvertures-oubliées) |
 | Supervision | Surveille les équipements, le Raspberry Pi et le NAS | [Supervision](Exploitation#supervision) |
 | Logs | Une phrase en français par événement, à lire dans Portainer | [Lire les logs du hub](Exploitation#lire-les-logs-du-hub) |
 | Sauvegarde | Envoie chaque jour une archive chiffrée sur le NAS | [Sauvegarde sur le NAS](Exploitation#sauvegarde-sur-le-nas) |
@@ -33,7 +34,7 @@ L'[application Android](Exploitation#application-android) et le site web piloten
 | Sujet | État |
 |---|---|
 | Passage à Zigbee2MQTT, sans deCONZ | Conception à valider |
-| Ouvertures oubliées, volets et chauffage automatiques | Prévu ; d'ici là, Domoticz s'en charge |
+| Volets et chauffage automatiques | Prévu ; d'ici là, Domoticz s'en charge |
 | Appairage d'un téléphone par QR code, second compte Google | Prévu |
 | Pass invité, énergie Linky, assistant IA, suggestions, Signal | Prévu |
 | Arrêt de Domoticz | En dernier, une fois tout repris |
