@@ -165,7 +165,7 @@ Quand `deploy/aws/amorce.yaml` change (nouveaux droits pour la CI) : mettre à j
 
 Couper l'accès : vider `NESTOR_IA_DISTANT_URL` dans Portainer, puis *Update the stack*.
 
-Fermer seulement les vues techniques à distance (carte Zigbee et configuration du hub) : ajouter `NESTOR_IA_DISTANT_TECHNIQUE=non`, puis *Update the stack*. Les rouvrir : remettre `oui` ou retirer la variable. À la maison, elles restent ouvertes.
+Fermer seulement les vues techniques à distance (carte Zigbee, configuration du hub et journal) : ajouter `NESTOR_IA_DISTANT_TECHNIQUE=non`, puis *Update the stack*. Les rouvrir : remettre `oui` ou retirer la variable. À la maison, elles restent ouvertes.
 
 Carte SD ou clé perdue : désactiver le certificat dans IoT Core, puis refaire les étapes 3, 4 (variable), 5, 6 (certificat) et 7.
 
