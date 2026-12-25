@@ -28,6 +28,7 @@ NestorIA est l'application domotique familiale appelée à remplacer Domoticz : 
 | Sauvegarde | Envoie chaque jour une archive chiffrée sur le NAS | [Sauvegarde sur le NAS](Exploitation#sauvegarde-sur-le-nas) |
 | Vues techniques | Schéma des composants, carte Zigbee et configuration, sur le site et la tablette (à voir sur le Pi) | [Voir ce qui ne va pas](Exploitation#voir-ce-qui-ne-va-pas-onglet--état-) |
 | Accès distant | Suit et pilote la maison de l'extérieur, avec un compte Google (un seul compte rattaché pour l'instant) | [Accès distant](Deploiement#6-accès-distant-par-aws-étape-humaine-une-fois) |
+| Invités | Un QR code ouvre la maison sur le téléphone d'un invité, pour une durée choisie | [Exploitation](Exploitation) |
 
 L'[application Android](Exploitation#application-android) et le site web pilotent le hub ; son [API](API-locale) reste utilisable, par exemple avec Bruno.
 
@@ -38,7 +39,7 @@ L'[application Android](Exploitation#application-android) et le site web piloten
 | Passage à Zigbee2MQTT, sans deCONZ | Conception à valider |
 | Volets et chauffage automatiques | Prévu ; d'ici là, Domoticz s'en charge |
 | Appairage d'un téléphone par QR code, second compte Google | Prévu |
-| Pass invité, énergie Linky, assistant IA, suggestions, Signal | Prévu |
+| Énergie Linky, assistant IA, suggestions, Signal | Prévu |
 | Arrêt de Domoticz | En dernier, une fois tout repris |
 
 Le détail est dans le dépôt : [epics et stories](https://github.com/vzwingma/NestorIA/tree/main/_bmad-output/initiative-nestor-ia/tickets), [cahier des besoins](https://github.com/vzwingma/NestorIA/blob/main/_bmad-output/initiative-nestor-ia/prd-nestor-ia/prd-nestor-ia.md), [décisions d'architecture](https://github.com/vzwingma/NestorIA/blob/main/docs/architecture/adr/README.md).
