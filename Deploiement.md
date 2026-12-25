@@ -256,6 +256,17 @@ Sans ces réglages le hub démarre quand même : seuls les volets et le chauffag
 
 Relancer `tydom autoriser` si le mot de passe ou le certificat de la box change. Couper le pilotage : vider `NESTOR_IA_TYDOM_HOTE` dans Portainer, puis *Update the stack*.
 
+## 9. Notifications des téléphones (étape humaine, une fois)
+
+Sans cette étape, tout marche comme avant.
+
+1. **Courriel quand la maison se tait** : avant le déploiement AWS, mettre à jour la pile d'amorçage avec `deploy/aws/amorce.yaml`. Ensuite, confirmer l'abonnement reçu par courriel ; la seconde personne s'abonne au sujet `nestor-ia-maison-muette` dans la console SNS.
+2. **Firebase** (console, gratuit, sans Analytics) : créer un projet, y déclarer l'application Android `io.github.vzwingma.nestor.ia`, télécharger `google-services.json`.
+3. **GitHub** : secret du dépôt `NESTOR_IA_GOOGLE_SERVICES` = le contenu de ce fichier.
+4. **Google Cloud** : compte de service avec le seul rôle « Firebase Cloud Messaging API Admin », puis une clé JSON.
+5. **Portainer** : variable de la pile `NESTOR_IA_NOTIFICATIONS_CLE` = cette clé en base64 (`base64 -w0 cle.json`). La clé ne va nulle part ailleurs.
+6. **Téléphones** : reconstruire l'APK (workflow Application), l'installer, « Activer », puis Réglages, « Envoyer un essai ».
+
 # Passer l'éclairage de Domoticz à NestorIA (une fois)
 
 **Fait le 23/12/2026.** Gardé pour le retour arrière.
