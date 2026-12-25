@@ -21,8 +21,9 @@ NestorIA est l'application domotique familiale appelée à remplacer Domoticz : 
 | Présence et alertes | Déduit la présence du Wi-Fi des téléphones, surveille la Freebox | [Présence et alertes](Exploitation#présence-et-alertes) |
 | Phase de la journée, mode, Été | Calcule la phase en cours ; mode et Été se choisissent | [Phase, mode et Été](Exploitation#phase-mode-et-été) |
 | Éclairage automatique | 6 scénarios, repris de Domoticz | [Scénarios d'éclairage](Exploitation#scénarios-déclairage) |
-| Écran des scénarios | Suit les scénarios, les désactive ou les réactive, sur le site et la tablette | [Scénarios d'éclairage](Exploitation#scénarios-déclairage) |
+| Écran des scénarios | Suit les scénarios, les désactive ou les réactive, sur le téléphone, le site et la tablette | [Scénarios d'éclairage](Exploitation#scénarios-déclairage) |
 | Ouvertures oubliées | Alerte puis rappelle quand la porte, un balcon ou la fenêtre de la chambre reste ouvert (recette à faire sur le Pi) | [Ouvertures oubliées](Exploitation#ouvertures-oubliées) |
+| Ouvertures maison vide | Prévient les téléphones d'une ouverture ou d'une fermeture quand personne n'est là ; la porte attend 5 min un retour (recette à faire sur le Pi) | [Ouvertures maison vide](Exploitation#ouvertures-maison-vide) |
 | Supervision | Surveille les équipements, le Raspberry Pi et le NAS | [Supervision](Exploitation#supervision) |
 | Logs | Une phrase en français par événement, à lire dans Portainer | [Lire les logs du hub](Exploitation#lire-les-logs-du-hub) |
 | Sauvegarde | Envoie chaque jour une archive chiffrée sur le NAS | [Sauvegarde sur le NAS](Exploitation#sauvegarde-sur-le-nas) |
