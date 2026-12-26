@@ -267,6 +267,18 @@ Sans cette étape, tout marche comme avant.
 5. **Portainer** : variable de la pile `NESTOR_IA_NOTIFICATIONS_CLE` = cette clé en base64 (`base64 -w0 cle.json`). La clé ne va nulle part ailleurs.
 6. **Téléphones** : reconstruire l'APK (workflow Application), l'installer, « Activer », puis Réglages, « Envoyer un essai ».
 
+## 10. Historique des mesures : MongoDB Atlas (étape humaine, une fois)
+
+Sans ce réglage, le hub fonctionne comme avant, sans courbes.
+
+1. [Atlas](https://cloud.mongodb.com) : dans le projet « NestorIA - History », un cluster gratuit (M0), AWS Paris.
+2. *Database Access* : un utilisateur `hub`, un long mot de passe produit par Atlas, et un seul rôle, `readWrite` sur la base `nestor-ia`.
+3. *Network Access* : l'adresse IP publique de la maison (Freebox OS → *État de la Freebox*). **Jamais `0.0.0.0/0`**, qui ouvre la base à tout internet.
+4. Portainer → *Stacks* → `nestor-ia` → *Environment variables* : `NESTOR_IA_HISTORIQUE_URL` = `mongodb+srv://hub:<mot de passe>@<cluster>.mongodb.net/`, puis *Update the stack*. L'adresse ne va nulle part ailleurs.
+5. Après quelques minutes, la mesure « Historique » est normale dans les vues techniques.
+
+L'adresse IP de la maison a changé : l'ajouter dans *Network Access* et retirer l'ancienne. Les mesures en attente partent seules ; rien n'est perdu avant 30 jours. Arrêter l'historique : vider la variable, puis *Update the stack*.
+
 # Passer l'éclairage de Domoticz à NestorIA (une fois)
 
 **Fait le 23/12/2026.** Gardé pour le retour arrière.
