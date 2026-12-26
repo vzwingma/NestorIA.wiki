@@ -279,6 +279,16 @@ Sans ce réglage, le hub fonctionne comme avant, sans courbes.
 
 L'adresse IP de la maison a changé : l'ajouter dans *Network Access* et retirer l'ancienne. Les mesures en attente partent seules ; rien n'est perdu avant 30 jours. Arrêter l'historique : vider la variable, puis *Update the stack*.
 
+## 11. HTTPS et appairage des téléphones (étape humaine, une fois)
+
+Le hub parle aussi en HTTPS sur le port 8443, avec une autorité de certification propre à la maison. Il lui faut `NESTOR_IA_CHIFFREMENT_CLE` (déjà réglée pour la Freebox). La pile donne `NESTOR_IA_HTTPS_ADRESSE=192.168.1.83` ; changez cette variable dans Portainer si le Pi change d'adresse, et il faudra un nouvel APK.
+
+1. Dans Portainer, ouvrez les logs du conteneur `nestor-ia-hub` et cherchez « autorité HTTPS créée ».
+2. Copiez le certificat, de `-----BEGIN CERTIFICATE-----` à `-----END CERTIFICATE-----`. Il est public. Si la ligne a disparu des logs : `docker cp nestor-ia-hub:/donnees/autorite.pem .`
+3. Dans GitHub (Settings, Secrets and variables, Actions, Variables), créez `NESTOR_IA_AUTORITE` avec ce texte. La version de l'application qui apportera les écrans d'appairage l'embarquera.
+
+L'autorité est sauvegardée sur le NAS, chiffrée. L'application actuelle continue en HTTP.
+
 # Passer l'éclairage de Domoticz à NestorIA (une fois)
 
 **Fait le 23/12/2026.** Gardé pour le retour arrière.
